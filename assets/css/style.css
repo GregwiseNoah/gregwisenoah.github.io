@@ -585,6 +585,13 @@ sup, sub { line-height: 0; font-size: 0.72em; }
   color: #E6E9F2;
   transition: transform 0.2s ease;
 }
+.video-link video {
+  display: block;      /* removes the small gap under inline media */
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;     /* reserves the space before the video loads */
+  background: #000;    /* matches the video's black instead of a flash of page colour */
+}
 .play svg { width: 1.6rem; height: 1.6rem; margin-left: 0.2rem; }
 .video-link:hover .play { transform: scale(1.06); }
 .video-link.pending { cursor: default; }

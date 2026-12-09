@@ -59,14 +59,25 @@
        </p> 
     </div>
 
-    <figure class="video">
-      <!-- Paste the YouTube link between the quotes in data-youtube="" and the still becomes a link to the video. -->
-      <a class="video-link" data-youtube="" aria-label="Watch the jet simulation on YouTube">
-        <img src="assets/img/jet-poster.webp" width="1400" height="1270" alt="Gas density slice through a simulated galaxy group at 406 million years, with dark jet-inflated cavities on either side of the centre.">
-        <span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></span>
-      </a>
-      <figcaption>Jet pushing through the ICM of a galaxy group. <span class="video-status"></span></figcaption>
-    </figure>
+<figure class="video">
+  <div class="video-link">
+    <video src="assets/video/density_web.mp4"
+           poster="assets/img/density-poster.jpg"
+           autoplay muted loop playsinline preload="metadata"
+           width="1024" height="1024"
+           aria-label="Animated gas density slice through a simulated galaxy group over about 1 Gyr, with dark jet-inflated cavities growing on either side of the centre.">
+      <a href="assets/video/density_web.mp4">Watch the simulation movie</a>
+    </video>
+  </div>
+  <figcaption>Jet pushing through the ICM of a galaxy group.</figcaption>
+</figure>
+<script>
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    document.querySelectorAll(".video-link video").forEach(v => {
+      v.removeAttribute("autoplay"); v.pause(); v.controls = true;
+    });
+  }
+</script>
 
       <h2>Further reading</h2>
     </div>
